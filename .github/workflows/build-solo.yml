@@ -13,8 +13,10 @@ jobs:
   build-verify-push:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
     steps:
-      - name: Checkout private build context
+      - name: Checkout build context
         uses: actions/checkout@v4
 
       - name: Free hosted runner disk space (~60 GB free)
@@ -45,11 +47,11 @@ jobs:
           df -h /
           ls -la checks/ solo-pod.id
 
-      - name: Push unmodified solo_pod image to private GHCR
+      - name: Push unmodified solo_pod image to GHCR
         id: push_solo
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          TAG="ghcr.io/${OWNER}/playpitch-solo:solo-pod-v1"
+          TAG="ghcr.io/${OWNER}/peach-solo:solo-pod-v1"
           docker tag "$(cat solo-pod.id)" "$TAG"
           docker push "$TAG"
           DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$TAG")
@@ -61,23 +63,26 @@ jobs:
         id: push_phaseb
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          TAG="ghcr.io/${OWNER}/playpitch-solo:phase-b-v1"
-          docker build --platform linux/amd64 -f Dockerfile.phase-b -t "$TAG" .
+          TAG="ghcr.io/${OWNER}/peach-solo:phase-b-v1"
+          docker build --platform linux/amd64 --provenance=false -f Dockerfile.phase-b -t "$TAG" .
           docker push "$TAG"
           DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$TAG")
           echo "PHASE_B_DIGEST=$DIGEST"
           echo "phaseb_digest=$DIGEST" >> "$GITHUB_OUTPUT"
 
       - name: Write pushed-digests.json and check artifact summary
+        if: always()
         env:
           SOLO_IID: ${{ steps.push_solo.outputs.solo_iid }}
           SOLO_DIGEST: ${{ steps.push_solo.outputs.solo_digest }}
           PHASEB_DIGEST: ${{ steps.push_phaseb.outputs.phaseb_digest }}
         run: |
-          python3 -c "import json, os, pathlib; out = {'solo_pod_iid': os.environ['SOLO_IID'], 'solo_pod_digest': os.environ['SOLO_DIGEST'], 'phase_b_digest': os.environ['PHASEB_DIGEST']}; pathlib.Path('checks/pushed-digests.json').write_text(json.dumps(out, indent=2) + '\n'); print(json.dumps(out, indent=2))"
-          cp solo-pod.id checks/solo-pod.id
+          mkdir -p checks
+          python3 -c "import json, os, pathlib; out = {'solo_pod_iid': os.environ.get('SOLO_IID',''), 'solo_pod_digest': os.environ.get('SOLO_DIGEST',''), 'phase_b_digest': os.environ.get('PHASEB_DIGEST','')}; pathlib.Path('checks/pushed-digests.json').write_text(json.dumps(out, indent=2) + '\n'); print(json.dumps(out, indent=2))"
+          if [ -f solo-pod.id ]; then cp solo-pod.id checks/solo-pod.id; fi
 
       - name: Upload checks and digests artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: solo-checks
