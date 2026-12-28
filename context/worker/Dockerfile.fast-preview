@@ -1,0 +1,111 @@
+# Isolated Priority 3A.3 fast-preview worker (zero ComfyUI, zero GPL/AGPL application code).
+# CUDA, NVIDIA base, OS packages, bundled native wheel libraries (e.g. NumPy OpenBLAS/libgfortran/
+# libquadmath), transitive MPL-2.0 ML deps, and AVC codec patent terms require independent review
+# (see PlayPitch-P3A3/06-license-matrix.md and PlayPitch-P3A3/17-native-component-license-inventory.json).
+#
+# Storage mount separation (NEVER bake model weights or creator imagery into image layers):
+#   /opt/wan-weights     : Read-only mounted official Wan 2.2 Diffusers + LightX2V V1 weights
+#   /opt/wan-prequant    : Read-only mounted verified pre-quantized FP8 safetensors + manifest
+#   /opt/preview-models  : Read-only mounted Practical-RIFE 4.26 + YuNet + SFace assets
+#   /opt/prequant-stage  : Separate WRITABLE staging volume used ONLY during offline FP8 conversion
+#
+# See 04-corrected-docker-verification.md.
+ARG BASE_IMAGE
+FROM $BASE_IMAGE AS build
+WORKDIR /build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl nasm build-essential cmake python3-dev python3-venv libjpeg-dev libpng-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m venv --system-site-packages /build/venv \
+    && /build/venv/bin/python -m pip install --no-cache-dir numpy==2.2.1
+ENV PATH="/build/venv/bin:${PATH}"
+COPY worker/preview/avc.cpp worker/preview/build-codec.sh /build/
+# Build OpenH264 v2.6.0 with NASM enabled for full x86 SIMD encode/decode speed
+RUN curl -fsSL --retry 3 https://codeload.github.com/cisco/openh264/tar.gz/refs/tags/v2.6.0 -o /build/codec.tgz \
+    && sh /build/build-codec.sh /build/codec.tgz
+# Minimal OpenCV 4.13.0 source build: core/imgproc/imgcodecs/dnn/objdetect/python3 ONLY (no FFmpeg/VideoIO)
+RUN curl -fsSL --retry 3 https://codeload.github.com/opencv/opencv/tar.gz/refs/tags/4.13.0 -o cv.tgz \
+    && echo '1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d  cv.tgz' | sha256sum -c - \
+    && tar xzf cv.tgz \
+    && cmake -S opencv-4.13.0 -B cvbuild -DCMAKE_INSTALL_PREFIX=/build/cv \
+       -DCMAKE_BUILD_TYPE=Release -DBUILD_LIST=core,imgproc,imgcodecs,dnn,objdetect,python3 \
+       -DPYTHON3_EXECUTABLE="$(command -v python)" -DPYTHON3_PACKAGES_PATH=/build/cv/python \
+       -DPYTHON3_NUMPY_INCLUDE_DIRS="$(python -c 'import numpy; print(numpy.get_include())')" \
+       -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF \
+       -DBUILD_EXAMPLES=OFF -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_IPP=OFF \
+       -DWITH_OPENEXR=OFF -DWITH_OPENJPEG=OFF -DWITH_TIFF=OFF -DWITH_WEBP=OFF \
+       -DWITH_JASPER=OFF -DWITH_OBSENSOR=OFF -DWITH_GIF=OFF \
+       -DWITH_OPENCL=OFF -DWITH_V4L=OFF -DWITH_ITT=OFF -DWITH_1394=OFF \
+    && cmake --build cvbuild --parallel 6 && cmake --install cvbuild \
+    && test -d /build/cv/python/cv2 \
+    && mkdir -p /build/cv/share/licenses/opencv4 \
+    && cp opencv-4.13.0/LICENSE /build/cv/share/licenses/opencv4/OpenCV-LICENSE
+
+FROM $BASE_IMAGE AS runtime_base
+WORKDIR /opt/app
+ENV PYTHONUNBUFFERED=1 \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+    PP_WAN_WEIGHTS=/opt/wan-weights \
+    PP_WAN_PREQUANT=/opt/wan-prequant \
+    PP_PREQUANT_STAGE=/opt/prequant-stage \
+    PP_PREVIEW_ASSETS=/opt/preview-models \
+    PP_EXECUTION_MODE=auto \
+    PP_FP8_SOURCE=official_diffusers_quantize \
+    PP_FP8_BACKEND=scaled_fp8_linear \
+    PP_FP8_GRANULARITY=per_row \
+    PP_VAE_PRECISION=fp32 \
+    PP_FAST_PREVIEW_ONLY=1
+# Create an isolated venv inheriting the base image's CUDA PyTorch wheel.
+# This avoids Ubuntu 24.04 PEP 668 (EXTERNALLY-MANAGED) failures without --break-system-packages
+# and prevents pip from clobbering the pre-installed torch==2.8.0+cu128 build.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libjpeg-turbo8 libpng16-16t64 python3-venv \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m venv --system-site-packages /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
+COPY worker/fast_preview/requirements-benchmark.txt worker/fast_preview/constraints-benchmark-cp312-linux-x86_64.txt /tmp/
+RUN python -m pip install --no-cache-dir --upgrade-strategy only-if-needed \
+      -c /tmp/constraints-benchmark-cp312-linux-x86_64.txt \
+      -r /tmp/requirements-benchmark.txt \
+    && rm -f /tmp/requirements-benchmark.txt /tmp/constraints-benchmark-cp312-linux-x86_64.txt \
+    && python -c "import torch; assert torch.__version__.startswith('2.8.0') and torch.version.cuda is not None, torch.__version__"
+COPY --from=build /build/cv/python /opt/cv/python
+COPY --from=build /build/cv/share/licenses /opt/notices/opencv
+RUN mkdir -p /opt/app/worker/identity /opt/app/worker/preview /opt/app/worker/fast_preview \
+    && : > /opt/app/worker/__init__.py \
+    && : > /opt/app/worker/identity/__init__.py \
+    && : > /opt/app/worker/preview/__init__.py
+COPY worker/preview/*.py worker/preview/RIFE-LICENSE.txt /opt/app/worker/preview/
+COPY --from=build /build/pp-avc /build/OpenH264-LICENSE.txt /opt/app/worker/preview/
+COPY worker/identity/stage.py worker/identity/wan.lock.json worker/identity/portrait.lock.json /opt/app/worker/identity/
+COPY worker/fast_preview/*.py worker/fast_preview/wan_fp8.lock.json /opt/app/worker/fast_preview/
+ENV PYTHONPATH=/opt/cv/python:/opt/app
+RUN python -c "import cv2, torch, torchao, diffusers, safetensors, worker.identity.stage, worker.fast_preview.verify_assets, worker.fast_preview.benchmark, worker.fast_preview.budget, worker.fast_preview.storage; assert hasattr(cv2, 'FaceRecognizerSF') and not hasattr(cv2, 'VideoCapture')"
+
+# Optional RunPod Serverless target (explicitly opt-in via --target serverless; pulls paramiko LGPL-2.1).
+FROM runtime_base AS serverless
+COPY worker/fast_preview/requirements-benchmark.txt worker/fast_preview/requirements-serverless.txt worker/fast_preview/constraints-serverless-cp312-linux-x86_64.txt /tmp/
+RUN python -m pip install --no-cache-dir --upgrade-strategy only-if-needed \
+      -c /tmp/constraints-serverless-cp312-linux-x86_64.txt \
+      -r /tmp/requirements-serverless.txt \
+    && rm -f /tmp/requirements-benchmark.txt /tmp/requirements-serverless.txt /tmp/constraints-serverless-cp312-linux-x86_64.txt \
+    && python -c "import runpod, worker.fast_preview.handler"
+ENTRYPOINT ["python", "-u", "-m", "worker.fast_preview.handler"]
+
+# Owner-only private Pod. Built on an external CPU builder, never inside a running GPU Pod.
+FROM runtime_base AS solo_pod
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-server util-linux \
+    && rm -f /etc/ssh/ssh_host_* && rm -rf /var/lib/apt/lists/* \
+    && useradd -m -s /bin/bash -p '*' solo
+COPY worker/deploy/start-pod.sh worker/deploy/dispatch.sh worker/deploy/job.sh /opt/solo/
+RUN chmod 0755 /opt/solo/*.sh && for f in /opt/solo/*.sh; do bash -n "$f"; done \
+    && python -c "import cv2, worker.fast_preview.solo, worker.fast_preview.handler; from PIL import features; assert features.check('webp') and hasattr(cv2,'FaceRecognizerSF')"
+EXPOSE 22
+ENTRYPOINT ["/opt/solo/start-pod.sh"]
+
+# Default final target: clean benchmark / offline verification / conversion image WITHOUT runpod or paramiko.
+FROM runtime_base AS benchmark
+ENTRYPOINT ["python", "-u", "-m", "worker.fast_preview.benchmark"]

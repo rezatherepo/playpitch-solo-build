@@ -1,0 +1,11 @@
+FROM playpitch-solo:private
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip install --no-cache-dir pytest requests \
+    && python -c "import torch, cv2, diffusers, safetensors, pytest, worker.fast_preview.solo; assert hasattr(cv2, 'FaceRecognizerSF')"
+COPY start-phase-b.sh /opt/solo/start-phase-b.sh
+COPY solo-python.sh /usr/local/bin/solo-python
+RUN chmod 0755 /opt/solo/start-phase-b.sh /usr/local/bin/solo-python \
+    && bash -n /opt/solo/start-phase-b.sh && bash -n /usr/local/bin/solo-python
+EXPOSE 22
+ENTRYPOINT ["/opt/solo/start-phase-b.sh"]

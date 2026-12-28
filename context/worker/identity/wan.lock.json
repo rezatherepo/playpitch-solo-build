@@ -1,0 +1,346 @@
+[
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "model_index.json",
+  "size": 600,
+  "sha256": null,
+  "git": "c99946583be7c48275201d474ad6a3be91dad941"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "scheduler/scheduler_config.json",
+  "size": 820,
+  "sha256": null,
+  "git": "b5c4eaa781a10db1471bba005afeb90ce0391df5"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "text_encoder/config.json",
+  "size": 855,
+  "sha256": null,
+  "git": "ab4a73bce055c6e32e66133032dcb3adfb26ee8d"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "text_encoder/model-00001-of-00003.safetensors",
+  "size": 4935812536,
+  "sha256": "a8e861969c7433e707cc5a74065d795d36cca07ec96eb6763eb4083df7248f58",
+  "git": "3e671d382b9dd6c7fff4cb11756526032d5e6f6c"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "text_encoder/model-00002-of-00003.safetensors",
+  "size": 4983103192,
+  "sha256": "d57d948ece4837d850b7a859a4415121d57cacf8b9ee1d4db200c67f592902d7",
+  "git": "b35fc9ac361a2b8ee0289121cd045e00cfe57e49"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "text_encoder/model-00003-of-00003.safetensors",
+  "size": 1442935480,
+  "sha256": "0da9ee284e21d1406df708788db1d502d95d75f69faa25cd26151bf8829b7c5f",
+  "git": "a76bb7245d7e1cb456132b1a8abe2b1e48a87481"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "text_encoder/model.safetensors.index.json",
+  "size": 22476,
+  "sha256": null,
+  "git": "f3d3d4da90eb33e14c92d88ea346370fa3c0b5b2"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "tokenizer/special_tokens_map.json",
+  "size": 7079,
+  "sha256": null,
+  "git": "2ed25bf989a28d20b5d4b5822fbc24666d12a6f7"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "tokenizer/spiece.model",
+  "size": 4548313,
+  "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+  "git": "2fe5f347e9f9367585589ae89e997dfbd5cf802c"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "tokenizer/tokenizer.json",
+  "size": 16837459,
+  "sha256": "20a46ac256746594ed7e1e3ef733b83fbc5a6f0922aa7480eda961743de080ef",
+  "git": "9c6427ab2f801c942da4ee9740f1a750d3978a3b"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "tokenizer/tokenizer_config.json",
+  "size": 61758,
+  "sha256": null,
+  "git": "09d434f9457238f697f4c208aab47f58caa15bfe"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/config.json",
+  "size": 495,
+  "sha256": null,
+  "git": "58cfe341409e2fc54fd74fc51a0483586319087e"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00001-of-00012.safetensors",
+  "size": 4864810208,
+  "sha256": "0400c403bd7cfe6c1c29b47ff9cb575495dc590c9be2511a3b44ae5795add106",
+  "git": "2e8daa68525c8d9f1e728e40e8c665059d3060f6"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00002-of-00012.safetensors",
+  "size": 4919594456,
+  "sha256": "0da8ce107f7ccbe323be7b35c5e81ce90504995b9cf0a0c06e4132f836474ba4",
+  "git": "7096f7cbdadad1e79e16864c5e7587e9cba115df"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00003-of-00012.safetensors",
+  "size": 4919465128,
+  "sha256": "4bee4dbbb916f167ce96d3f795ae316cd221713302ee427b7df457ea4dafe034",
+  "git": "3b5761941f8486fc7fef0dcd9c70a4a57bd8a2ea"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00004-of-00012.safetensors",
+  "size": 4919594536,
+  "sha256": "e6fec68a39ce49cfde2e6464061df64b853f0354151ca17931f8dd028dd47ff6",
+  "git": "9fd00fd46a0d72d8880ddc2d09b92389aaf2eac2"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00005-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "cf66f3fcf66788d2e939d0e60da015fa0953c48da92ae67f04ff085c4e826104",
+  "git": "46c934bf4dda971e8c7849de625ead1ecf291ec0"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00006-of-00012.safetensors",
+  "size": 4919594552,
+  "sha256": "cdc4bb9e21d17e8577c915215429827ad5d58bee2021ed0d63c6854596b06c90",
+  "git": "e88512b958722dc6ed10623bb072fd31fbcabd77"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00007-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "c9c48dfd22c8546e20a805a5e5d698f6fbebc7b1426db92d693b75ccd10e574c",
+  "git": "74df92b42c80cc55d2132d24603fc884c04950bc"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00008-of-00012.safetensors",
+  "size": 4919594552,
+  "sha256": "1bed82c03707de72ef06f624f2bbc9d43370cc208d657989dd07b08b1ff998ab",
+  "git": "e98de073820663319f689931a0b022712ba4dace"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00009-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "779d7d8901239b5deef86597f74a4eccaf91fee674f05854dfc3d808e556805b",
+  "git": "767f4850bf19b784de11ca34b23ea3782b4cd919"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00010-of-00012.safetensors",
+  "size": 4919594552,
+  "sha256": "ea1ebb7975f001bda912c56bf8095865605e6a019b0c180e1de74129cfbfef98",
+  "git": "ac8e09d90578cdbe99b7588e52ecd93969e396c8"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00011-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "38d9349f1c29a99c1f78ef53d228c1f51dde301bd3e33296db1a7e7f8c25f6fe",
+  "git": "12cf0733e53421335be29996a51a1c40fbae3f3e"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model-00012-of-00012.safetensors",
+  "size": 3095607280,
+  "sha256": "978ff94fe927dab5dc2a60030297043abff35a7d93524ce286b07c49025edfe1",
+  "git": "926636d7f73156b7d74f9fc9f287f2ecd9b4112e"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer/diffusion_pytorch_model.safetensors.index.json",
+  "size": 97307,
+  "sha256": null,
+  "git": "bb6f70836ab1706721e8ed7434f5fe5fa75f64a6"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/config.json",
+  "size": 495,
+  "sha256": null,
+  "git": "58cfe341409e2fc54fd74fc51a0483586319087e"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00001-of-00012.safetensors",
+  "size": 4864810208,
+  "sha256": "95256668a2f7f60fd80db7b0ef2edd0700d18bfd44365a546c4eb75150b43518",
+  "git": "b8da83276f4f1206856c0bff2223474ee2fc3dcd"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00002-of-00012.safetensors",
+  "size": 4919594456,
+  "sha256": "3af2c8d8990a9a214fa13d2206dabc6ddd7148260ceffa570a93ff3a077d0ea0",
+  "git": "0cc0867b60401d97f5a45102b5d105ff331ffb2e"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00003-of-00012.safetensors",
+  "size": 4919465128,
+  "sha256": "47895d51e50eb833cfb729a55c0a88d69801171c3da64b895b44a2128315894f",
+  "git": "fd028f6da1609f9fd5ee6460f926cb595b6cfa5e"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00004-of-00012.safetensors",
+  "size": 4919594536,
+  "sha256": "c60f290bf6173bcd451ce4bb69054de077e6bc68609dc575033123996feebe70",
+  "git": "12bc39aad050d24e73dc7902106bf0ac353ae9a2"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00005-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "fa53bebbb015efcf3de972a3029a34d4a8535a8d098f8f6e6210ea92d392b8f3",
+  "git": "86ac0b9d18ed1fd686dee50a74445c2edad37dd7"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00006-of-00012.safetensors",
+  "size": 4919594552,
+  "sha256": "11afdf78c0219e950484e72e046ee0aa2a583052d048f57c339ce4eee3737130",
+  "git": "03ad937d873ce4b0bf333b964638fe779e8333dc"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00007-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "8dc3fc3f8398854f6e1a521ef79d7e2199da7d039caa38625929acf83ab0f41c",
+  "git": "0966123e5cfb8695a6f447c05736a73e242a3838"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00008-of-00012.safetensors",
+  "size": 4919594552,
+  "sha256": "fcf286f8a4745b6e7dd557d50f2e8126ac20037c1f4c3d75493b2a32861b29a4",
+  "git": "4dd6d2aeffc588a281efc2e7cf565f2eae619ba7"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00009-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "2571fe8aefce8557b97809e9879e7d2650b9033944cf28e77007977cb1b6d7b7",
+  "git": "7b679317c9d81f2f8d9158228b086274ad240630"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00010-of-00012.safetensors",
+  "size": 4919594552,
+  "sha256": "8496ff20bb26d39484c940bc27047f0a7ca107f8ee23ef4ba7b2bd2f36c1dbfd",
+  "git": "da9d097e76a2dceee6751532d2dce3aca632eda4"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00011-of-00012.safetensors",
+  "size": 4919465224,
+  "sha256": "2bb74907c0cfffcdae0be5efe462a05179f199eee21be79b5ad20ea296a45869",
+  "git": "56bae9ed4aa1e197eef5e47394cc9e4aec642c82"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model-00012-of-00012.safetensors",
+  "size": 3095607280,
+  "sha256": "2d3f1aca89bc664f029efd5a9cf848b47fa671d781681ce05dfeb4671a5bd77d",
+  "git": "84c825e871d83ee7acef8e1a52ad858924344591"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "transformer_2/diffusion_pytorch_model.safetensors.index.json",
+  "size": 97307,
+  "sha256": null,
+  "git": "bb6f70836ab1706721e8ed7434f5fe5fa75f64a6"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "vae/config.json",
+  "size": 724,
+  "sha256": null,
+  "git": "c190b2929391232ec2f6e493dfe93542927e74ea"
+ },
+ {
+  "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+  "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+  "name": "vae/diffusion_pytorch_model.safetensors",
+  "size": 507591892,
+  "sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793",
+  "git": "af13d1f7b1bc28a9f1e9cd85cac5da951aead1b3"
+ },
+ {
+  "repo": "lightx2v/Wan2.2-Lightning",
+  "revision": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e",
+  "name": "Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/high_noise_model.safetensors",
+  "size": 1226977424,
+  "sha256": "d176c808d6fc461999b68e321efcb7501b20b8c3797523ed0df14f7d1deff11e",
+  "git": "c1ff2fcf4c0733034e4d679256b806474765a192"
+ },
+ {
+  "repo": "lightx2v/Wan2.2-Lightning",
+  "revision": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e",
+  "name": "Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/low_noise_model.safetensors",
+  "size": 1226977424,
+  "sha256": "024f21de095bc8fad9809ded3e9e49a2e170dcf27075da8145ba7d60d8aab7f9",
+  "git": "2f29f8732916b98c3c8d0074256f9bc4f7739ad5"
+ }
+]

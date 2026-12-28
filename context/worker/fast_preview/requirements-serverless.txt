@@ -1,0 +1,9 @@
+# PlayPitch Priority 3A.1 — OPTIONAL RunPod Serverless Integration Layer.
+# DO NOT install into Phase 3B benchmark-only images (use requirements-benchmark.txt instead).
+#
+# LICENSING HOLD NOTICE:
+#   runpod==1.7.13 transitively requires paramiko>=3.3.1 (LGPL-2.1) plus 84 additional transitive
+#   packages (fastapi, aiohttp, boto3, etc.). Do NOT deploy this layer commercially without explicit
+#   legal counsel review or replacement with a permissive queue/HTTP adapter.
+-r requirements-benchmark.txt
+runpod==1.7.13

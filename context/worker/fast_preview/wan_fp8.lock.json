@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "description": "Immutable Priority 3A.1 FP8 & official Wan 2.2 model manifest. All large tensors pinned by exact HuggingFace commit revision and SHA-256 digest. External normalized SHA-256 of this file is pinned in worker/fast_preview/manifests.py.",
+  "license_policy": "Apache-2.0 / MIT / BSD commercially usable model weights only. Application transitive licensing audited separately in 06-license-matrix.md and 07-dependency-inventory.json.",
+  "reference_portrait": {
+    "description": "Priority 2 synthetic adult portrait fixture (generated via Tongyi-MAI/Z-Image-Turbo). Rights/usage for generated synthetic imagery are governed separately from model-weight licenses. Never replace with customer imagery.",
+    "generator_model": "Tongyi-MAI/Z-Image-Turbo",
+    "generator_revision": "f332072aa78be7aecdf3ee76d5c247082da564a6",
+    "filename": "PlayPitch-P2-reference.png",
+    "width": 720,
+    "height": 1280,
+    "sha256": "8baf0d05e8c8d778ba8163c8f8235a81f84940d6bc115587fce356c0a31ce96c"
+  },
+  "comfy_fp8_experts": {
+    "repo": "Comfy-Org/Wan-2.2",
+    "canonical_alias": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+    "revision": "5df3a4a3ed0628002308022198249dbbbd045d09",
+    "weight_license": "Apache-2.0",
+    "upstream_source": "Wan-AI/Wan2.2-I2V-A14B",
+    "format": "legacy_comfy_scaled_fp8_e4m3fn",
+    "notes": "Uses original Wan tensor keys (1908 tensors: 1095 base + 406 scalar FP32 scale_weight + 406 scalar FP32 scale_input + 1 scaled_fp8 marker). scale_input values are uncalibrated 1.0; dynamic activation scaling is required. Sensitive conditioning/output projections must be dequantized back to BF16.",
+    "files": [
+      {
+        "role": "high_noise_fp8",
+        "name": "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+        "size": 14294742832,
+        "sha256": "6122e79d55e0f235698d11d657f3b196c5273c830da00b2b013c5a048d5e6a42",
+        "git": "031c22fbaa077a3c5e98d2c0758e642fb1d9d7a3"
+      },
+      {
+        "role": "low_noise_fp8",
+        "name": "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+        "size": 14294742832,
+        "sha256": "5471a457b6ac404202a5fbe6c11595a3d5641fc766b00f38763f72303fffc21e",
+        "git": "f79d0be46a4e8581f2aec2891c72138f1a15863a"
+      }
+    ]
+  },
+  "official_diffusers_source": {
+    "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+    "revision": "596658fd9ca6b7b71d5057529bbf319ecbc61d74",
+    "weight_license": "Apache-2.0",
+    "lock_file": "../identity/wan.lock.json",
+    "lock_sha256": "41aac53281ca6d42b02e7873c6178dcb40ceb0d20a622068618eb05ffb45e682",
+    "config_files": [
+      {
+        "name": "model_index.json",
+        "size": 600,
+        "git": "c99946583be7c48275201d474ad6a3be91dad941"
+      },
+      {
+        "name": "transformer/config.json",
+        "size": 495,
+        "git": "58cfe341409e2fc54fd74fc51a0483586319087e"
+      },
+      {
+        "name": "transformer_2/config.json",
+        "size": 495,
+        "git": "58cfe341409e2fc54fd74fc51a0483586319087e"
+      },
+      {
+        "name": "vae/config.json",
+        "size": 724,
+        "git": "c190b2929391232ec2f6e493dfe93542927e74ea"
+      }
+    ]
+  },
+  "lightx2v_v1_adapters": {
+    "repo": "lightx2v/Wan2.2-Lightning",
+    "revision": "18bccf8884ec0a078eed79785eb4ef13ea16ce1e",
+    "weight_license": "Apache-2.0",
+    "subdirectory": "Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1",
+    "expected_layers_per_expert": 400,
+    "expected_tensors_per_expert": 1200,
+    "rank": 64,
+    "files": [
+      {
+        "role": "high_noise_lora",
+        "name": "Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/high_noise_model.safetensors",
+        "size": 1226977424,
+        "sha256": "d176c808d6fc461999b68e321efcb7501b20b8c3797523ed0df14f7d1deff11e",
+        "git": "c1ff2fcf4c0733034e4d679256b806474765a192"
+      },
+      {
+        "role": "low_noise_lora",
+        "name": "Wan2.2-I2V-A14B-4steps-lora-rank64-Seko-V1/low_noise_model.safetensors",
+        "size": 1226977424,
+        "sha256": "024f21de095bc8fad9809ded3e9e49a2e170dcf27075da8145ba7d60d8aab7f9",
+        "git": "2f29f8732916b98c3c8d0074256f9bc4f7739ad5"
+      }
+    ]
+  },
+  "preview_finishing_assets": {
+    "files": [
+      {
+        "role": "rife_4_26",
+        "repo": "hzwer/Practical-RIFE",
+        "upstream_code_commit": "bbfd2ea90910789a860ea3e2b32a240cd577b75e",
+        "name": "flownet.pkl",
+        "license": "MIT",
+        "sha256": "45c7f74156704769dc9f85cfcaf8552e1e926f9399dcfa3a553dee88fac6f53f"
+      },
+      {
+        "role": "yunet_2023mar",
+        "repo": "opencv/face_detection_yunet",
+        "revision": "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310",
+        "upstream_zoo_repo": "opencv/opencv_zoo",
+        "name": "face_detection_yunet_2023mar.onnx",
+        "size": 232589,
+        "license": "MIT",
+        "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+      },
+      {
+        "role": "sface_2021dec",
+        "repo": "opencv/face_recognition_sface",
+        "revision": "3d7082438a6e4551e840c9b2bb60b71e8da4b524",
+        "upstream_zoo_repo": "opencv/opencv_zoo",
+        "name": "face_recognition_sface_2021dec.onnx",
+        "size": 38696353,
+        "license": "Apache-2.0",
+        "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79"
+      }
+    ]
+  }
+}

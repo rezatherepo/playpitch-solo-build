@@ -1,0 +1,21 @@
+# PlayPitch Priority 3A.1 — Core Inference & Benchmark CLI Dependencies (NO RunPod SDK, NO direct requests).
+# Base container: runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404 (Python 3.12, PyTorch 2.8.0+cu128).
+# Install inside an isolated venv (`python -m venv --system-site-packages /opt/venv`) to preserve
+# the base image's CUDA PyTorch wheel and comply with Ubuntu 24.04 PEP 668 (EXTERNALLY-MANAGED).
+#
+# LICENSING NOTICE (see PlayPitch-P3A1/06-license-matrix.md and 07-dependency-inventory.json):
+#   - Zero ComfyUI, zero InsightFace, zero CodeFormer, zero GPL/AGPL, zero paramiko (LGPL-2.1).
+#   - Transitive ML ecosystem dependencies still pull certifi (MPL-2.0) and tqdm (MPL-2.0 AND MIT)
+#     via diffusers/transformers/huggingface-hub, plus permissive PSF-2.0/CNRI-Python/MIT-CMU helpers.
+#   - Do NOT use --no-deps; an explicit business/legal waiver is required before commercial launch.
+torchao==0.13.0
+accelerate==1.12.0
+diffusers==0.36.0
+transformers==4.57.3
+huggingface-hub==0.36.0
+safetensors==0.7.0
+sentencepiece==0.2.1
+ftfy==6.3.1
+tokenizers==0.22.2
+numpy==2.2.1
+Pillow==11.0.0
