@@ -27,9 +27,9 @@ RUN curl -fsSL --retry 3 https://codeload.github.com/cisco/openh264/tar.gz/refs/
 RUN curl -fsSL --retry 3 https://codeload.github.com/opencv/opencv/tar.gz/refs/tags/4.13.0 -o cv.tgz \
     && echo '1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d  cv.tgz' | sha256sum -c - \
     && tar xzf cv.tgz \
-    && cmake -S opencv-4.13.0 -B cvbuild -DCMAKE_INSTALL_PREFIX=/build/cv \
+    && cmake -S opencv-4.13.0 -B cvbuild -DCMAKE_INSTALL_PREFIX=/opt/cv \
        -DCMAKE_BUILD_TYPE=Release -DBUILD_LIST=core,imgproc,imgcodecs,dnn,objdetect,python3 \
-       -DPYTHON3_EXECUTABLE="$(command -v python)" -DPYTHON3_PACKAGES_PATH=/build/cv/python \
+       -DPYTHON3_EXECUTABLE="$(command -v python)" -DPYTHON3_PACKAGES_PATH=/opt/cv/python \
        -DPYTHON3_NUMPY_INCLUDE_DIRS="$(python -c 'import numpy; print(numpy.get_include())')" \
        -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF \
        -DBUILD_EXAMPLES=OFF -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_IPP=OFF \
@@ -37,9 +37,9 @@ RUN curl -fsSL --retry 3 https://codeload.github.com/opencv/opencv/tar.gz/refs/t
        -DWITH_JASPER=OFF -DWITH_OBSENSOR=OFF -DWITH_GIF=OFF \
        -DWITH_OPENCL=OFF -DWITH_V4L=OFF -DWITH_ITT=OFF -DWITH_1394=OFF \
     && cmake --build cvbuild --parallel 6 && cmake --install cvbuild \
-    && test -d /build/cv/python/cv2 \
-    && mkdir -p /build/cv/share/licenses/opencv4 \
-    && cp opencv-4.13.0/LICENSE /build/cv/share/licenses/opencv4/OpenCV-LICENSE
+    && test -d /opt/cv/python/cv2 \
+    && mkdir -p /opt/cv/share/licenses/opencv4 \
+    && cp opencv-4.13.0/LICENSE /opt/cv/share/licenses/opencv4/OpenCV-LICENSE
 
 FROM $BASE_IMAGE AS runtime_base
 WORKDIR /opt/app
@@ -72,8 +72,8 @@ RUN python -m pip install --no-cache-dir --upgrade-strategy only-if-needed \
       -r /tmp/requirements-benchmark.txt \
     && rm -f /tmp/requirements-benchmark.txt /tmp/constraints-benchmark-cp312-linux-x86_64.txt \
     && python -c "import torch; assert torch.__version__.startswith('2.8.0') and torch.version.cuda is not None, torch.__version__"
-COPY --from=build /build/cv/python /opt/cv/python
-COPY --from=build /build/cv/share/licenses /opt/notices/opencv
+COPY --from=build /opt/cv/python /opt/cv/python
+COPY --from=build /opt/cv/share/licenses /opt/notices/opencv
 RUN mkdir -p /opt/app/worker/identity /opt/app/worker/preview /opt/app/worker/fast_preview \
     && : > /opt/app/worker/__init__.py \
     && : > /opt/app/worker/identity/__init__.py \
